@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ankit Tiwari — Portfolio</title>
+
+  <style>
+    /* =========================
+       THEME TOKENS
+       ========================= */
+    :root{
+      /* Dark theme (default) */
+      --bg:#050505;
+      --text:#f2f2f2;
+      --muted:rgba(255,255,255,.70);
+      --muted2:rgba(255,255,255,.52);
+      --line:rgba(255,255,255,.10);
+
+      --card:rgba(255,255,255,.03);
+      --card2:rgba(255,255,255,.04);
+
+      --chipBg:rgba(255,255,255,.06);
+      --chipBorder:rgba(255,255,255,.10);
+
+      --hoverBg:rgba(255,255,255,.06);
+      --hoverBorder:rgba(255,255,255,.16);
+
+      /* subtle glow */
+      --glow1:rgba(255,255,255,0.06);
+      --glow2:rgba(255,255,255,0.03);
+
+      --radius:18px;
+      --shadow:0 18px 60px rgba(0,0,0,.45);
+    }
+
+    [data-theme="light"]{
+      --bg:#f7f8fc;
+      --text:#0b0f19;
+      --muted:rgba(0,0,0,.66);
+      --muted2:rgba(0,0,0,.46);
+      --line:rgba(0,0,0,.10);
+
+      --card:rgba(0,0,0,.04);
+      --card2:rgba(0,0,0,.055);
+
+      --chipBg:rgba(0,0,0,.04);
+      --chipBorder:rgba(0,0,0,.10);
+
+      --hoverBg:rgba(0,0,0,.06);
+      --hoverBorder:rgba(0,0,0,.16);
+
+      --glow1:rgba(0,0,0,0.06);
+      --glow2:rgba(0,0,0,0.03);
+
+      --shadow:0 18px 60px rgba(0,0,0,.12);
+    }
+
+    /* =========================
+       BASE
+       ========================= */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 520px at 72% 18%, var(--glow2), transparent 62%),
+        radial-gradient(760px 460px at 18% 82%, var(--glow1), transparent 66%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x:hidden;
+    }
+
+    /* subtle grain */
+    body::before{
+      content:"";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.10;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      transform: translateZ(0);
+    }
+
+    .wrap{
+      width:min(980px, 92vw);
+      margin:0 auto;
+      padding:48px 0 70px;
+      position:relative;
+      z-index:1;
+    }
+
+    /* =========================
+       TOP BAR (static, top-right small button)
+       ========================= */
+    .topbar{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:22px;
+    }
+
+    .identity{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .name{
+      font-weight:800;
+      font-size:18px;
+      letter-spacing:-0.02em;
+      line-height:1.1;
+    }
+    .tagline{
+      color:var(--muted);
+      font-size:13.5px;
+      line-height:1.6;
+      max-width:560px;
+    }
+
+    .themeToggle{
+      position: sticky;        /* stays visible while scrolling on mobile */
+      top: 12px;
+      margin-left:auto;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border:1px solid var(--line);
+      background: var(--card2);
+      color: var(--text);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      box-shadow: var(--shadow);
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      user-select:none;
+      flex: 0 0 auto;
+    }
+    .themeToggle:hover{
+      transform: translateY(-1px);
+      background: var(--hoverBg);
+      border-color: var(--hoverBorder);
+    }
+    .themeToggle svg{width:16px;height:16px;opacity:.9}
+
+    /* =========================
+       HERO
+       ========================= */
+    .hero h1{
+      margin: 0;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      font-size: clamp(44px, 6.8vw, 86px);
+      line-height: 0.95;
+    }
+    .hero p{
+      margin: 18px 0 0;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .chips{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top: 18px;
+    }
+    .chip{
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--chipBg);
+      border: 1px solid var(--chipBorder);
+      color: color-mix(in oklab, var(--text) 82%, transparent);
+      font-size: 14px;
+    }
+
+    /* =========================
+       SECTIONS
+       ========================= */
+    .section{ margin-top: 42px; }
+    .section h2{
+      margin: 0 0 14px;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+
+    .card{
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .item{
+      display:flex;
+      gap:14px;
+      padding: 14px 0;
+      border-top: 1px solid color-mix(in oklab, var(--line) 85%, transparent);
+    }
+    .item:first-child{border-top:none; padding-top:0}
+    .item:last-child{padding-bottom:0}
+
+    .icon{
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--card2);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex: 0 0 auto;
+      color: color-mix(in oklab, var(--text) 86%, transparent);
+      font-weight: 800;
+      letter-spacing: .02em;
+      font-size: 13px;
+    }
+
+    .item h3{
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+    .item p{
+      margin: 6px 0 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+    .meta{
+      margin-top: 8px;
+      color: var(--muted2);
+      font-size: 13px;
+    }
+    .list{
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    /* =========================
+       SOCIAL (moved to bottom)
+       ========================= */
+    .social{
+      margin-top: 46px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      justify-content:flex-start;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card2);
+      color: color-mix(in oklab, var(--text) 90%, transparent);
+      font-size: 14px;
+      text-decoration:none;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      outline:none;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: var(--hoverBg);         /* stays subtle, not white */
+      border-color: var(--hoverBorder);
+    }
+    .btn:focus-visible{
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--text) 12%, transparent);
+    }
+
+    .footerNote{
+      margin-top: 14px;
+      color: var(--muted2);
+      font-size: 12px;
+    }
+
+    /* mobile */
+    @media (max-width:520px){
+      .wrap{padding: 38px 0 60px}
+      .section h2{font-size:24px}
+      .icon{width:40px;height:40px}
+      .tagline{font-size:13px}
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="identity">
+        <div class="name">Ankit Tiwari</div>
+        <div class="tagline">
+          CS student focused on building clean web interfaces and learning AI/ML through practical projects.
+          Open to internships and early-career opportunities.
+        </div>
+      </div>
+
+      <!-- small static/sticky top-right button -->
+      <button class="themeToggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+        <!-- icon set by JS -->
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12Z" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- HERO (less theory, more practical) -->
+    <section class="hero">
+      <h1>i build web apps,<br>and explore ai/ml<br>through projects.</h1>
+
+      <p>
+        I work on frontend development (React + Tailwind + WordPress basics) and build small AI/ML projects to understand real-world workflows.
+        I’m actively looking for internships where I can contribute and learn fast.
+      </p>
+
+      <div class="chips">
+        <span class="chip">frontend</span>
+        <span class="chip">react</span>
+        <span class="chip">tailwind</span>
+        <span class="chip">wordpress</span>
+        <span class="chip">ai/ml</span>
+      </div>
+    </section>
+
+    <!-- SKILLS (reduced GATE/theory emphasis) -->
+    <section class="section">
+      <h2>skills</h2>
+      <div class="card">
+        <div class="item">
+          <div class="icon">PL</div>
+          <div>
+            <h3>programming</h3>
+            <p>C, C++, Python, Java, JavaScript, SQL</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="icon">WEB</div>
+          <div>
+            <h3>web development</h3>
+            <p>ReactJS, Tailwind CSS, HTML5, CSS3, WordPress (CMS, themes), REST APIs, Appwrite</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="icon">AI</div>
+          <div>
+            <h3>ai / ml</h3>
+            <p>Machine Learning (basics), NLP (text preprocessing), Model Evaluation, Feature Engineering (intro), Prompt Engineering</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="icon">TOOL</div>
+          <div>
+            <h3>tools</h3>
+            <p>Git, GitHub, GitHub Copilot</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section">
+      <h2>education</h2>
+      <div class="card">
+        <div class="item">
+          <div class="icon">GGV</div>
+          <div>
+            <h3>Guru Ghasidas Vishwavidyalaya (GGV), Bilaspur</h3>
+            <div class="meta">B.Tech in Computer Science • Oct 2023 – May 2027 • SGPA: 6.88 / 10.0</div>
+            <p class="muted">Coursework includes DSA, DBMS, OS, CN, COA.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section">
+      <h2>projects</h2>
+      <div class="card">
+
+        <div class="item">
+          <div class="icon">ML</div>
+          <div>
+            <h3>Email Spam Detection (ML, NLP)</h3>
+            <ul class="list">
+              <li>Implemented a spam classifier using text preprocessing + TF-IDF features.</li>
+              <li>Trained baseline supervised models and evaluated using precision/recall/F1-score.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="icon">AI</div>
+          <div>
+            <h3>AI-Assisted Grading (NLP)</h3>
+            <ul class="list">
+              <li>Built an automated grading approach using keyword matching + text similarity.</li>
+              <li>Explored prompt-based evaluation with LLMs at an introductory level.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="icon">WEB</div>
+          <div>
+            <h3>Web Applications (React)</h3>
+            <ul class="list">
+              <li>Developed responsive UIs with reusable components using React + Tailwind.</li>
+              <li>Integrated basic authentication and backend services using Appwrite / REST APIs.</li>
+              <li>Worked with WordPress basics for CMS-style pages and theme-based setup.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SOCIAL (DOWN) -->
+    <section class="section">
+      <h2>contact</h2>
+      <div class="social">
+        <a class="btn" href="mailto:Ank947214@gmail.com">gmail</a>
+        <a class="btn" href="https://github.com/Ank9472" target="_blank" rel="noreferrer">github</a>
+        <a class="btn" href="https://x.com/TiwariAnk947214" target="_blank" rel="noreferrer">x</a>
+        <a class="btn" href="https://linkedin.com/in/ankit-tiwari-9482a320a" target="_blank" rel="noreferrer">linkedin</a>
+      </div>
+      <div class="footerNote">You can host this on GitHub Pages / Netlify. Theme button is on the top-right.</div>
+    </section>
+
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const btn = document.getElementById("themeToggle");
+
+    function setIcon(theme){
+      btn.innerHTML = theme === "light"
+        ? `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+             <path d="M21 12.8A8.5 8.5 0 0 1 11.2 3a7 7 0 1 0 9.8 9.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+           </svg>`
+        : `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+             <path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12Z" stroke="currentColor" stroke-width="2"/>
+             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                   stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+           </svg>`;
+    }
+
+    const saved = localStorage.getItem("theme");
+    const initial = saved === "light" ? "light" : "dark";
+    root.setAttribute("data-theme", initial);
+    setIcon(initial);
+
+    btn.addEventListener("click", () => {
+      const current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+      const next = current === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+      setIcon(next);
+    });
+  </script>
+</body>
+</html>
